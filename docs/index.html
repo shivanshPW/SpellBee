@@ -16,30 +16,85 @@
         <div class="home-content">
             <h1 class="home-title">🐝 Spelling Bee</h1>
             <p class="home-subtitle">Create words from the hive!</p>
-            <button id="play-btn" class="btn btn-large btn-primary">Play Game</button>
-            <button id="how-to-play-btn" class="btn btn-large btn-outline">How to Play</button>
+            
+            <!-- How to Play Section -->
+            <div class="how-to-play-section">
+                <div class="rules-grid">
+                    <div class="rule-card">
+                        <div class="rule-icon">🎯</div>
+                        <h3>Goal</h3>
+                        <p>Make words using letters from the hive</p>
+                    </div>
+                    <div class="rule-card">
+                        <div class="rule-icon">📏</div>
+                        <h3>Rules</h3>
+                        <p>4+ letters, must include center letter</p>
+                    </div>
+                    <div class="rule-card">
+                        <div class="rule-icon">⭐</div>
+                        <h3>Pangrams</h3>
+                        <p>Use all 7 letters for bonus points!</p>
+                    </div>
+                    <div class="rule-card">
+                        <div class="rule-icon">⏱️</div>
+                        <h3>Time Limit</h3>
+                        <p>5 minutes to score 20 points</p>
+                    </div>
+                </div>
+                <button id="show-full-rules" class="btn-text">View Full Rules</button>
+            </div>
+            
+            <button id="play-btn" class="btn btn-large btn-primary">Start Playing</button>
         </div>
     </div>
 
     <!-- How to Play Modal -->
     <div id="how-to-play-modal" class="modal">
-        <div class="modal-content">
-            <div class="modal-icon">📖</div>
-            <h2>How to Play</h2>
+        <div class="modal-content modal-large">
+            <span class="modal-close" id="close-instructions">×</span>
+            <div class="modal-icon">🐝</div>
+            <h2>Complete Rules</h2>
             <div class="instructions">
-                <p><strong>🎯 Goal:</strong> Create words using the letters in the hive</p>
-                <p><strong>📏 Rules:</strong></p>
-                <ul>
-                    <li>Words must be at least 4 letters long</li>
-                    <li>Words must include the center (yellow) letter</li>
-                    <li>Letters can be used multiple times</li>
-                    <li>Find pangrams (words using all 7 letters) for bonus points!</li>
-                </ul>
-                <p><strong>⏱️ Time:</strong> You have 5 minutes per level</p>
-                <p><strong>🎯 Target:</strong> Score 20 points to advance</p>
-                <p><strong>⌨️ Controls:</strong> Click letters or use your keyboard</p>
+                <div class="instruction-block">
+                    <h3>🎯 Objective</h3>
+                    <p>Create as many words as possible using letters from the hive. Score points to advance through 10 challenging levels!</p>
+                </div>
+                
+                <div class="instruction-block">
+                    <h3>📏 Word Rules</h3>
+                    <ul>
+                        <li>Words must be <strong>at least 4 letters</strong> long</li>
+                        <li>Words must include the <strong>center (yellow) letter</strong></li>
+                        <li>Letters can be <strong>used multiple times</strong></li>
+                        <li>Only letters in the hive can be used</li>
+                    </ul>
+                </div>
+                
+                <div class="instruction-block">
+                    <h3>⭐ Scoring</h3>
+                    <ul>
+                        <li>4-letter words: <strong>1 point</strong></li>
+                        <li>5+ letter words: <strong>word length points</strong></li>
+                        <li>Pangrams (all 7 letters): <strong>Bonus points!</strong></li>
+                    </ul>
+                </div>
+                
+                <div class="instruction-block">
+                    <h3>⏱️ Time & Target</h3>
+                    <p>You have <strong>5 minutes</strong> per level. Score <strong>20 points</strong> to unlock the next level!</p>
+                </div>
+                
+                <div class="instruction-block">
+                    <h3>⌨️ Controls</h3>
+                    <ul>
+                        <li><strong>Click</strong> letters or use your <strong>keyboard</strong></li>
+                        <li>Press <strong>Enter</strong> to submit words</li>
+                        <li>Press <strong>Backspace</strong> to delete</li>
+                        <li>Press <strong>Space</strong> to shuffle letters</li>
+                    </ul>
+                </div>
             </div>
-            <button id="close-instructions" class="btn btn-primary">Got it!</button>
+            <button id="close-instructions-btn" class="btn btn-primary btn-large">Got it! Let's Play!</button>
         </div>
     </div>
 

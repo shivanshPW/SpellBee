@@ -460,11 +460,15 @@ document.getElementById('play-btn').addEventListener('click', () => {
     loadGameData();
 });
 
-document.getElementById('how-to-play-btn').addEventListener('click', () => {
+document.getElementById('show-full-rules').addEventListener('click', () => {
     howToPlayModal.classList.add('show');
 });
 
 document.getElementById('close-instructions').addEventListener('click', () => {
+    howToPlayModal.classList.remove('show');
+});
+
+document.getElementById('close-instructions-btn').addEventListener('click', () => {
     howToPlayModal.classList.remove('show');
 });
 
