@@ -1,5 +1,6 @@
 // Game State
 let gameData = null;
+let dictionary = null;
 let currentLevel = 1;
 let currentWord = '';
 let foundWords = new Set();
@@ -111,11 +112,20 @@ function showConfirm(title, message, onConfirm) {
     confirmCancel.addEventListener('click', handleCancel);
 }
 
-// Load game data
+// Load game data and dictionary
 async function loadGameData() {
     try {
-        const response = await fetch('words.json');
-        gameData = await response.json();
+        // Load game data
+        const gameResponse = await fetch('words.json');
+        gameData = await gameResponse.json();
+        
+        // Load dictionary if not already loaded
+        if (!dictionary) {
+            const dictResponse = await fetch('dictionary.json');
+            dictionary = await dictResponse.json();
+            console.log('Dictionary loaded with', Object.keys(dictionary).length, 'words');
+        }
+        
         loadLevel(currentLevel);
     } catch (error) {
         console.error('Error loading game data:', error);
@@ -243,18 +253,41 @@ function submitWord() {
         return;
     }
 
+    // Check if word exists in predefined list or dictionary
     const validWord = validWords.find(w => w.word === currentWord);
+    const isInDictionary = dictionary && dictionary[currentWord.toLowerCase()];
     
-    if (validWord) {
+    if (validWord || isInDictionary) {
         foundWords.add(currentWord);
-        score += validWord.points;
+        
+        // Calculate points
+        let points;
+        if (validWord) {
+            points = validWord.points;
+        } else {
+            // Calculate points for dictionary words
+            const wordLength = currentWord.length;
+            const isPangram = allLetters.every(letter => currentWord.includes(letter));
+            
+            if (wordLength === 4) {
+                points = 1;
+            } else if (isPangram) {
+                points = wordLength + 7; // Bonus for pangram
+            } else {
+                points = wordLength;
+            }
+        }
+        
+        score += points;
         
         const isPangram = allLetters.every(letter => currentWord.includes(letter));
         
         if (isPangram) {
-            showMessage(`🌟 SUPER! Pangram! +${validWord.points}!`, 'success');
+            showMessage(`🌟 SUPER! Pangram! +${points}!`, 'success');
+        } else if (!validWord) {
+            showMessage(`Great find! +${points}`, 'success');
         } else {
-            showMessage(`Nice! +${validWord.points}`, 'success');
+            showMessage(`Nice! +${points}`, 'success');
         }
         
         playSound(correctSound);
@@ -460,7 +493,7 @@ document.getElementById('play-btn').addEventListener('click', () => {
     loadGameData();
 });
 
-document.getElementById('show-full-rules').addEventListener('click', () => {
+document.getElementById('how-to-play-btn').addEventListener('click', () => {
     howToPlayModal.classList.add('show');
 });
 

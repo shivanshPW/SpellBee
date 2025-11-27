@@ -82,79 +82,22 @@ body {
 .home-subtitle {
     font-size: 1.1rem;
     color: var(--text-light);
-    margin-bottom: 30px;
+    margin-bottom: 40px;
     font-weight: 600;
 }
 
-/* How to Play Section */
-.how-to-play-section {
-    margin-bottom: 30px;
-}
-
-.rules-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 15px;
-    margin-bottom: 20px;
-}
-
-.rule-card {
-    background: linear-gradient(135deg, #FFEAA7 0%, #FFD93D 100%);
-    border-radius: 15px;
-    padding: 20px 15px;
-    text-align: center;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-    cursor: default;
-}
-
-.rule-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.12);
-}
-
-.rule-icon {
-    font-size: 2.5rem;
-    margin-bottom: 8px;
-    display: block;
-}
-
-.rule-card h3 {
-    font-size: 1rem;
-    font-weight: 900;
-    color: var(--text-main);
-    margin-bottom: 5px;
-}
-
-.rule-card p {
-    font-size: 0.85rem;
-    color: var(--text-main);
-    line-height: 1.4;
-    opacity: 0.9;
-}
-
-.btn-text {
-    background: none;
-    border: none;
-    color: var(--primary-dark);
-    font-weight: 700;
-    font-size: 0.9rem;
-    text-decoration: underline;
-    cursor: pointer;
-    padding: 8px;
-    transition: opacity 0.2s;
-}
-
-.btn-text:hover {
-    opacity: 0.8;
+/* Home Buttons */
+.home-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
 }
 
 .btn-large {
     padding: 16px 40px;
     font-size: 1.1rem;
-    margin: 10px;
-    min-width: 200px;
-    display: block;
+    margin: 0;
     width: 100%;
 }
 
@@ -237,26 +180,6 @@ body {
     
     .home-subtitle {
         font-size: 1rem;
-    }
-    
-    .rules-grid {
-        gap: 12px;
-    }
-    
-    .rule-card {
-        padding: 15px 10px;
-    }
-    
-    .rule-icon {
-        font-size: 2rem;
-    }
-    
-    .rule-card h3 {
-        font-size: 0.9rem;
-    }
-    
-    .rule-card p {
-        font-size: 0.8rem;
     }
 }
 
@@ -483,7 +406,8 @@ header h1 {
 .btn:active { top: 3px; box-shadow: none !important; }
 
 .btn-primary { background: var(--text-main); color: white; box-shadow: 0 4px 0 #000; min-width: 80px; }
-.btn-secondary { background: white; color: var(--text-main); border: 2px solid #EEE; box-shadow: 0 4px 0 #DDD; }
+.btn-secondary { background: white; color: var(--text-main); border: 2px solid #DDD; box-shadow: 0 4px 0 #CCC; min-width: 80px; }
+.btn-outline { background: white; color: var(--text-main); border: 2px solid #EEE; box-shadow: 0 4px 0 #DDD; }
 .btn-icon { background: white; color: var(--text-main); border: 2px solid #EEE; box-shadow: 0 4px 0 #DDD; padding: 10px; display: flex; align-items: center; }
 
 /* --- FOUND WORDS --- */
@@ -535,7 +459,7 @@ header h1 {
 .word-item.pangram { background: var(--primary-color); color: white; border-color: var(--primary-dark); }
 
 /* --- MODAL --- */
-.modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 100; justify-content: center; align-items: center; padding: 20px; }
+.modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 2000; justify-content: center; align-items: center; padding: 20px; }
 .modal.show { display: flex; }
 .modal-content { background: white; padding: 30px; border-radius: 25px; text-align: center; width: 100%; max-width: 320px; animation: popUp 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); position: relative; }
 .modal-content.modal-large { max-width: 480px; padding: 35px 30px; }
